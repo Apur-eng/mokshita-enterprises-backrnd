@@ -13,3 +13,6 @@ coverage/
 
 # Uploads
 uploads/
+
+# Database dumps — never commit these
+*.sql
