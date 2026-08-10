@@ -41,8 +41,10 @@ async function start() {
     console.warn('⚠️  Category bootstrap skipped:', catErr.message);
   }
 
-  app.listen(PORT, () => {
-    console.log(`🚀 Mokshita API running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
+  const portToUse = process.env.PORT || 5000;
+  app.listen(portToUse, '0.0.0.0', () => {
+    console.log(`🚀 Mokshita API running on http://0.0.0.0:${portToUse} [${process.env.NODE_ENV || 'development'}]`);
+    console.log(`🌐 Accessible on local network at http://<Laptop-B-IP>:${portToUse}`);
   });
 }
 
